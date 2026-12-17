@@ -1,0 +1,258 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="轻选  ·  LightPick" Width="1280" Height="840" MinWidth="1040" MinHeight="610" WindowStartupLocation="CenterScreen"
+    Background="#17191E" Foreground="#ECEEF2" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" InputMethod.IsInputMethodEnabled="False">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Muted" Color="#A4AAB4"/>
+  <SolidColorBrush x:Key="Gold" Color="#FFCF70"/>
+  <Style TargetType="ScrollBar">
+   <Setter Property="Width" Value="12"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ScrollBar">
+      <Grid Background="#17191E">
+       <Track x:Name="PART_Track" Orientation="Vertical" IsDirectionReversed="True">
+        <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/></Track.DecreaseRepeatButton>
+        <Track.Thumb>
+         <Thumb MinHeight="22" Cursor="Hand">
+          <Thumb.Template><ControlTemplate TargetType="Thumb"><Border Margin="2,1" CornerRadius="4" Background="#565B67"/></ControlTemplate></Thumb.Template>
+         </Thumb>
+        </Track.Thumb>
+        <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/></Track.IncreaseRepeatButton>
+       </Track>
+      </Grid>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#C6CAD2"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="12,6"/><Setter Property="Height" Value="36"/>
+   <Setter Property="BorderThickness" Value="0"/><Setter Property="Focusable" Value="False"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Grid>
+      <Border Background="{TemplateBinding Background}" CornerRadius="8" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}"/>
+      <Border x:Name="hover" CornerRadius="8" Background="Transparent"/>
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+     </Grid>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="hover" Property="Background" Value="#19FFFFFF"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="hover" Property="Background" Value="#32000000"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.43"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="Icon" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="Width" Value="34"/><Setter Property="Padding" Value="0"/><Setter Property="FontSize" Value="16"/>
+  </Style>
+  <Style x:Key="Key" TargetType="Border">
+    <Setter Property="CornerRadius" Value="4"/><Setter Property="Background" Value="#21000000"/><Setter Property="Padding" Value="6,2"/><Setter Property="Margin" Value="14,0,0,0"/>
+  </Style>
+ </Window.Resources>
+ <Grid x:Name="Root">
+  <Grid.RowDefinitions>
+    <RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <Grid x:Name="Header" Margin="18,0" Height="64">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <Viewbox Width="30" Height="30">
+     <Canvas Width="32" Height="32">
+      <Rectangle Width="32" Height="32" Fill="#FFCF70" RadiusX="9" RadiusY="9"/>
+      <Ellipse Width="6" Height="6" Fill="#212228" Canvas.Left="7" Canvas.Top="7"/>
+      <Path Fill="#212228" Data="M5,23 L11,15 L15,19 L21,10 L28,23 Q17,26 5,23Z"/>
+     </Canvas>
+    </Viewbox>
+    <TextBlock VerticalAlignment="Center" Margin="9,0,15,0" FontSize="19" FontWeight="Bold" Text="轻选"/>
+    <Border Width="1" Height="20" Background="#373A41" Margin="0,0,14,0"/>
+    <Border Background="#0F1116" Padding="3" CornerRadius="10" Margin="0,0,12,0">
+     <StackPanel Orientation="Horizontal">
+      <Button x:Name="Photos" Content="照片" Width="59" Height="32" ToolTip="切换到照片   Ctrl + 1"/>
+      <Button x:Name="Videos" Content="视频" Width="59" Height="32" ToolTip="切换到视频   Ctrl + 2"/>
+     </StackPanel>
+    </Border>
+    <Button x:Name="Albums" Padding="9,0" Background="#2C3038" ToolTip="切换手机目录   Ctrl + O">
+     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+      <Path Data="M1,3 Q1,1 3,1 H7 L9,3 H15 Q17,3 17,5 V12 Q17,14 15,14 H3 Q1,14 1,12 Z M1,6 H17" Stroke="{StaticResource Gold}" StrokeThickness="1.4" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,0,6,0"/>
+      <TextBlock x:Name="AlbumLabel" FontSize="13" MaxWidth="92" TextTrimming="CharacterEllipsis" Text="相机 · 切换目录" VerticalAlignment="Center"/>
+      <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70D;" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"/>
+     </StackPanel>
+    </Button>
+    <Button x:Name="Refresh" Style="{StaticResource Icon}" Margin="3,0" ToolTip="重新连接并刷新   F5" FontSize="14" Content="&#xE72C;"/>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1">
+    <Button x:Name="F0" Content="全部"/><Button x:Name="F1" Content="待选"/><Button x:Name="F2" Content="保留"/><Button x:Name="F3" Content="略过"/>
+   </StackPanel>
+   <Button Grid.Column="2" x:Name="Export" HorizontalAlignment="Right" Background="#32353D" Padding="16,0" Foreground="#F7F7F8" ToolTip="将保留的原片复制到电脑">
+    <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE896;" VerticalAlignment="Center" Margin="0,0,9,0"/><TextBlock x:Name="ExportText" Text="导出保留原片"/></StackPanel>
+   </Button>
+  </Grid>
+  <Grid Grid.Row="1" Background="#090A0D" ClipToBounds="True" x:Name="Stage">
+    <Grid x:Name="Screen" Margin="62,0" Visibility="Hidden"/>
+    <Image x:Name="Picture" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5">
+     <Image.RenderTransform><TransformGroup><ScaleTransform/><TranslateTransform/></TransformGroup></Image.RenderTransform>
+    </Image>
+    <StackPanel x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center">
+     <TextBlock x:Name="Message" HorizontalAlignment="Center" Text="正在连接手机…" FontSize="18" TextAlignment="Center"/>
+     <TextBlock x:Name="Detail" Margin="0,10,0,0" HorizontalAlignment="Center" Text="请保持手机解锁，USB 模式选择「文件传输」" Foreground="{StaticResource Muted}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="620"/>
+     <Button x:Name="Retry" HorizontalAlignment="Center" Content="重新连接" Margin="0,20,0,0" Padding="20,0" Background="#30323A" Visibility="Collapsed"/>
+    </StackPanel>
+    <Button x:Name="Prev" HorizontalAlignment="Left" Margin="16,0" Height="56" Width="40" Style="{StaticResource Icon}" Background="#8023242A" FontSize="19" Content="&#xE76B;" ToolTip="上一个   ←"/>
+    <Button x:Name="Next" HorizontalAlignment="Right" Margin="16,0" Height="56" Width="40" Style="{StaticResource Icon}" Background="#8023242A" FontSize="19" Content="&#xE76C;" ToolTip="下一个   →"/>
+  </Grid>
+  <Grid x:Name="Board" Grid.Row="1" Background="#101115" Visibility="Collapsed">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <DockPanel Background="#1D1F25">
+    <Grid DockPanel.Dock="Top" Height="52" Margin="18,0,17,0">
+     <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Text="月份"/>
+     <TextBlock VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="12" Foreground="{StaticResource Muted}" Text="已处理 / 总数" x:Name="MonthLegend"/>
+    </Grid>
+    <ScrollViewer x:Name="Rail" VerticalScrollBarVisibility="Auto" Focusable="False">
+      <StackPanel x:Name="Months" Margin="8,0,4,16"/>
+    </ScrollViewer>
+   </DockPanel>
+   <DockPanel Grid.Column="1">
+    <Grid DockPanel.Dock="Top" Height="60" Margin="23,0,22,0">
+     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+      <TextBlock x:Name="MonthLabel" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      <TextBlock x:Name="MonthInfo" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="15,3,0,0" FontSize="13"/>
+     </StackPanel>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+       <Button x:Name="Smaller" Style="{StaticResource Icon}" Content="&#xE738;" ToolTip="缩小缩略图   −"/>
+       <Button x:Name="Columns" Content="3 列" Padding="0" Width="54" Foreground="{StaticResource Gold}" Background="#292C33" ToolTip="单击切换单列 / 多列   0"/>
+       <Button x:Name="Bigger" Style="{StaticResource Icon}" Content="&#xE710;" ToolTip="放大缩略图   + 或 Ctrl + 滚轮"/>
+       <Border Background="#383A41" Height="18" Width="1" Margin="12,0,17,0"/>
+       <Button x:Name="Mode0" Content="按天" ToolTip="按天分区，悬停在缩略图上可手动拆分或合并"/>
+       <Button x:Name="Mode1" Content="按时段" ToolTip="同一天内相隔超过 30 分钟时分组"/>
+       <Button x:Name="Mode2" Content="整月" ToolTip="整个自然月合为一组"/>
+     </StackPanel>
+    </Grid>
+    <Grid>
+     <ScrollViewer x:Name="Gallery" Focusable="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel x:Name="Sections" Margin="18,0,16,18"/>
+     </ScrollViewer>
+     <TextBlock x:Name="NoPhotos" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource Muted}" FontSize="17"/>
+    </Grid>
+   </DockPanel>
+  </Grid>
+    <Border Grid.Row="1" x:Name="Toast" Padding="20,10" Margin="0,18" CornerRadius="8" Background="#ED2D3038" VerticalAlignment="Top" HorizontalAlignment="Center" Visibility="Collapsed" IsHitTestVisible="False">
+     <TextBlock x:Name="Notice" Foreground="White"/>
+    </Border>
+  <StackPanel Grid.Row="2">
+  <Grid x:Name="Transport" Height="45" Background="#202228">
+   <Grid Margin="18,0">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Button x:Name="Play" Style="{StaticResource Icon}" Content="&#xE768;" Foreground="#FFCF70" ToolTip="播放或暂停   空格"/>
+     <Button x:Name="Minus5" Padding="7,0" Content="−5 s" ToolTip="后退 5 秒   J"/>
+     <Button x:Name="Plus5" Padding="7,0" Content="+5 s" ToolTip="前进 5 秒   L"/>
+     <TextBlock x:Name="Elapsed" Text="00:00" Width="74" TextAlignment="Center" VerticalAlignment="Center"/>
+    </StackPanel>
+    <Grid x:Name="Timeline" Grid.Column="1" Height="34" Cursor="Hand" Background="Transparent">
+      <Border Background="#555865" CornerRadius="3" Height="5"/>
+      <Border x:Name="Played" Width="0" Height="5" HorizontalAlignment="Left" Background="#FFCF70" CornerRadius="3"/>
+      <Ellipse x:Name="Knob" Width="13" Height="13" Fill="#FFCF70" HorizontalAlignment="Left"/>
+    </Grid>
+    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+      <TextBlock x:Name="Total" Text="00:00" Width="74" TextAlignment="Center" VerticalAlignment="Center"/>
+      <Button x:Name="Speed" Width="65" Background="#333842" Padding="0" Height="30" Content="1×" ToolTip="点击切换倍速   + / −"/>
+      <Button x:Name="Sound" Width="78" Padding="0" Content="静音" ToolTip="静音或开声   M"/>
+    </StackPanel>
+   </Grid>
+  </Grid>
+  <Grid Height="36" Margin="22,0,16,0" x:Name="Info">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Border Background="#292C33" Padding="9,3" CornerRadius="5" x:Name="FlagBg"><TextBlock x:Name="Flag" FontSize="12" Text="待选"/></Border>
+     <TextBlock x:Name="Filename" Margin="12,0" FontSize="13" VerticalAlignment="Center" MaxWidth="250" TextTrimming="CharacterEllipsis"/>
+     <TextBlock x:Name="Specs" Foreground="{StaticResource Muted}" FontSize="12" VerticalAlignment="Center"/>
+    </StackPanel>
+    <TextBlock x:Name="Position" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+     <Button x:Name="Clear" FontSize="12" Content="取消标记" ToolTip="恢复为待选   C" Margin="0,0,6,0"/>
+     <StackPanel x:Name="ZoomTools" Orientation="Horizontal">
+     <Button x:Name="Out" Style="{StaticResource Icon}" Content="&#xE738;" ToolTip="缩小   −"/>
+     <Button x:Name="Fit" Width="76" FontSize="13" Padding="0" Content="适应" ToolTip="适应窗口 / 原始大小   双击照片"/>
+     <Button x:Name="In" Style="{StaticResource Icon}" Content="&#xE710;" ToolTip="放大   +"/>
+     <Border Width="1" Height="15" Background="#383B43" Margin="9,0"/>
+     </StackPanel>
+     <Button x:Name="Full" Style="{StaticResource Icon}" Content="&#xE740;" ToolTip="切换全屏   F11"/>
+    </StackPanel>
+  </Grid>
+  </StackPanel>
+  <Grid x:Name="Film" Grid.Row="3" Height="76" Margin="18,0">
+    <StackPanel x:Name="Strip" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+    <Grid x:Name="Seek" Height="14" VerticalAlignment="Bottom" Background="Transparent" Cursor="Hand" ToolTip="点击或拖动，快速跳到其他位置">
+      <Border Height="3" Background="#343740" CornerRadius="2"/>
+      <Border x:Name="Track" Height="3" HorizontalAlignment="Left" Background="#FFCF70" CornerRadius="2"/>
+    </Grid>
+  </Grid>
+  <Grid Grid.Row="5" Margin="23,0" Height="76" x:Name="Footer">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left">
+     <TextBlock x:Name="Progress" FontSize="14" FontWeight="SemiBold"/>
+     <TextBlock x:Name="Saved" Text="进度自动保存到本机" Margin="0,3,0,0" Foreground="{StaticResource Muted}" FontSize="12"/>
+    </StackPanel>
+    <TextBlock x:Name="Hint" Foreground="#D0D2DA" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed" Text="单击勾选保留    ·    右键略过    ·    点放大镜看大图"/>
+    <StackPanel x:Name="Actions" VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Horizontal">
+      <Button x:Name="Back" Content="‹  返回分区" ToolTip="返回分区   Esc" Margin="0,0,16,0" Background="#25272E"/>
+      <Button x:Name="Skip" Height="46" Width="158" Background="#30333B" Foreground="#F1F2F5" ToolTip="略过并查看下一个，不删除原片">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="16" Text="&#xE711;" VerticalAlignment="Center" Margin="0,0,10,0"/>
+          <TextBlock FontWeight="SemiBold" FontSize="16" Text="略过" VerticalAlignment="Center"/>
+          <Border Style="{StaticResource Key}"><TextBlock FontSize="12" Text="X"/></Border>
+        </StackPanel>
+      </Button>
+      <Button x:Name="Keep" Height="46" Width="184" Margin="14,0,0,0" Background="#FFCF70" Foreground="#272012" ToolTip="标为保留并查看下一个">
+        <StackPanel Orientation="Horizontal">
+          <Path Fill="#272012" Data="M9,16 C7,14 0,10 0,5 C0,-1 6,-2 9,2 C12,-2 18,-1 18,5 C18,10 11,14 9,16Z" VerticalAlignment="Center" Margin="0,0,10,0"/>
+          <TextBlock FontWeight="SemiBold" FontSize="16" Text="保留" VerticalAlignment="Center"/>
+          <Border Style="{StaticResource Key}"><TextBlock FontSize="12" x:Name="KeepKey" Text="空格"/></Border>
+        </StackPanel>
+      </Button>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+      <Button x:Name="Undo" Content="↶   撤销   Ctrl+Z" ToolTip="撤销上一次标记"/>
+      <Button x:Name="Help" Style="{StaticResource Icon}" Content="&#xE897;" ToolTip="快捷键与使用说明   F1"/>
+    </StackPanel>
+  </Grid>
+  <StackPanel Grid.Row="4" x:Name="Remainder" Height="46" Visibility="Collapsed" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+     <TextBlock x:Name="Scope" FontSize="14" FontWeight="SemiBold"/>
+     <TextBlock x:Name="Tally" Foreground="{StaticResource Muted}" Margin="0,2,0,0" FontSize="12"/>
+    </StackPanel>
+    <Button x:Name="RestSkip" Height="38" MinWidth="138" Padding="13,0" Background="#30333B" Foreground="#F1F2F5" Content="略过其余"/>
+    <Button x:Name="RestKeep" Height="38" MinWidth="138" Padding="13,0" Margin="10,0,0,0" Background="#483A23" Foreground="{StaticResource Gold}" Content="保留其余"/>
+  </StackPanel>
+  <Grid Grid.RowSpan="6" Background="#B307080B" x:Name="AlbumPanel" Visibility="Collapsed">
+    <Border Width="710" MaxHeight="720" Margin="0,24" CornerRadius="16" Background="#1B1D23" BorderThickness="1" BorderBrush="#3A3C46" Padding="24,18,24,16">
+      <DockPanel>
+        <Grid DockPanel.Dock="Top" Height="42">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Text="切换目录" FontSize="22" FontWeight="SemiBold"/>
+            <TextBlock x:Name="PhoneLabel" Text="手机" Foreground="{StaticResource Muted}" Margin="16,0,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+          <Button x:Name="AlbumClose" HorizontalAlignment="Right" Style="{StaticResource Icon}" Content="&#xE711;" ToolTip="返回选片   Esc"/>
+        </Grid>
+        <Grid DockPanel.Dock="Top" Margin="0,12,0,12">
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="Popular" Content="常用相册"/>
+            <Button x:Name="BrowsePhone" Content="浏览手机目录" Margin="5,0,0,0"/>
+          </StackPanel>
+          <Button x:Name="Rescan" HorizontalAlignment="Right" Content="刷新列表" ToolTip="重新读取目录   F5"/>
+        </Grid>
+        <StackPanel x:Name="Trail" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+           <Button x:Name="GoUp" Content="‹  上一级" Background="#30333A" Margin="0,0,12,0"/>
+           <TextBlock x:Name="FolderPath" MaxWidth="530" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="{StaticResource Muted}"/>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Bottom" Margin="2,14,0,0" FontSize="13" Foreground="{StaticResource Muted}" Text="每个目录独立保存进度。统计数量和导出范围均不含子目录。"/>
+        <Grid>
+         <ScrollViewer VerticalScrollBarVisibility="Auto" x:Name="AlbumScroll" Focusable="False">
+           <StackPanel x:Name="AlbumRows" Margin="0,0,8,0"/>
+         </ScrollViewer>
+         <TextBlock x:Name="AlbumMessage" Foreground="{StaticResource Muted}" TextAlignment="Center" MaxWidth="500" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Grid>
+      </DockPanel>
+    </Border>
+  </Grid>
+ </Grid>
+</Window>
